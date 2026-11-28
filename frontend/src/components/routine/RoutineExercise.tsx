@@ -1,6 +1,27 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+
+import type { ChangeEvent } from 'react';
+
 import '../../assets/RoutineExercise.css';
+
+import type {
+  EjercicioRutina,
+  CampoEjercicioRutina,
+} from '../../types/routine';
+import type { Exercise } from '../../types/exercise';
+
+interface RoutineExerciseProps {
+  item: EjercicioRutina;
+  diaId: string;
+  ejercicio: Exercise;
+  onChange: (campo: CampoEjercicioRutina, valor: number | '') => void;
+  onDelete: () => void;
+  onMove: (direccion: -1 | 1) => void;
+  isFirst: boolean;
+  isLast: boolean;
+}
+
 
 function RoutineExercise({
   item,
@@ -11,7 +32,7 @@ function RoutineExercise({
   onMove,
   isFirst,
   isLast,
-}) {
+}: RoutineExerciseProps) {
   const {
     attributes,
     listeners,
@@ -31,7 +52,7 @@ function RoutineExercise({
     transition,
   };
 
-  const handleChange = (campo) => (e) => {
+  const handleChange = (campo: CampoEjercicioRutina) => (e: ChangeEvent<HTMLInputElement>) => {
     const texto = e.target.value;
     onChange(campo, texto === "" ? "" : Number(texto));
   };
@@ -99,7 +120,7 @@ function RoutineExercise({
             max="10"
             value={item.series}
             onChange={handleChange("series")}
-            onWheel={(e) => e.target.blur()}
+            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
           />
         </label>
 
@@ -112,7 +133,7 @@ function RoutineExercise({
             step={esTiempo ? 5 : 1}
             value={item.reps}
             onChange={handleChange("reps")}
-            onWheel={(e) => e.target.blur()}
+            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
           />
         </label>
 
@@ -125,7 +146,7 @@ function RoutineExercise({
             step="5"
             value={item.descanso}
             onChange={handleChange("descanso")}
-            onWheel={(e) => e.target.blur()}
+            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
           />
         </label>
       </div>

@@ -1,6 +1,12 @@
 import '../../assets/ExerciseCard.css';
 
-function ExerciseCard({ exercise }) {
+import type { Exercise } from '../../types/exercise';
+
+interface ExerciseCardProps {
+  exercise: Exercise;
+}
+
+function ExerciseCard({ exercise }: ExerciseCardProps) {
   return (
     <article className={`exercise-card ${exercise.color}`}>
     

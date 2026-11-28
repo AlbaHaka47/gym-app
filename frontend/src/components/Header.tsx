@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 function Header() {
-  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState<boolean>(false);
 
   const toggleMenu = () => {
     setMenuAbierto(!menuAbierto);

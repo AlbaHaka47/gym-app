@@ -1,11 +1,27 @@
-function normalizar(texto) {
+import type {
+  Exercise,
+  Lugar,
+  Dificultad,
+  Musculo,
+  Equipamiento,
+} from '../types/exercise';
+
+export interface FiltrosEjercicio {
+  lugar: Lugar | 'todos';
+  dificultad: Dificultad | 'todas';
+  musculos: Musculo[];
+  equipamiento: Equipamiento[];
+  busqueda: string;
+}
+
+function normalizar(texto: string): string {
   return texto
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-export function filtrarEjercicios(ejercicios, filtros) {
+export function filtrarEjercicios(ejercicios: Exercise[], filtros: FiltrosEjercicio): Exercise[] {
   return ejercicios.filter((e) => {
     const lugarOk =
       filtros.lugar === "todos" || e.lugar === filtros.lugar;

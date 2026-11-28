@@ -1,8 +1,13 @@
 import exercises from '../../data/exercises';
 import { filtrarEjercicios } from '../../utils/filtrarEjercicios';
 import ExerciseCard from './ExerciseCard';
+import type { FiltrosEjercicios } from '../../types/filters';
 
-function ExerciseList({ filtros }) {
+interface ExerciseListProps {
+  filtros: FiltrosEjercicios;
+}
+
+function ExerciseList({ filtros }: ExerciseListProps) {
   const ejerciciosFiltrados = filtrarEjercicios(exercises, filtros);
 
   if (ejerciciosFiltrados.length === 0) {

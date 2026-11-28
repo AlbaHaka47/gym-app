@@ -3,8 +3,16 @@ import { normalizarRutina } from '../utils/normalizarRutina';
 import { DIAS_SEMANA } from '../data/diasSemana';
 import { ejercicioPorId } from '../utils/ejercicioPorId';
 
-const crearDias = (lista) =>
-  lista.map((dia) => ({ ...dia, ejercicios: [] }));
+import type {
+  Rutina,
+  DiaRutina,
+  EjercicioRutina,
+  ModoRutina,
+} from '../types/routine';
+
+const crearDias = (
+  lista: readonly { id: string; nombre: string }[]
+): DiaRutina[] => lista.map((dia) => ({ ...dia, ejercicios: [] }));
 
 const PLANES_INICIALES = {
   lista: crearDias([{ id: 'lista', nombre: 'Mi lista' }]),
@@ -16,7 +24,7 @@ const PLANES_INICIALES = {
   ]),
 };
 
-const RUTINA_INICIAL = {
+const RUTINA_INICIAL: Rutina = {
   id: null,
   nombre: "",
   objetivo: "hipertrofia",
@@ -28,18 +36,36 @@ const DIA_INICIAL = "lunes";
 
 const CLAVE_BORRADOR = "anywherefit:borrador";
 
-const cargarBorrador = () => {
+interface DatosBorrador {
+  rutina: Rutina;
+  diaActivo: string;
+}
+
+const cargarBorrador = (): DatosBorrador | null => {
   try {
     const texto = localStorage.getItem(CLAVE_BORRADOR);
     if (!texto) return null;
 
-    const datos = JSON.parse(texto);
-    const rutina = normalizarRutina(datos.rutina);
+    const datos: unknown = JSON.parse(texto);
+
+    if (!datos || typeof datos !== 'object') return null;
+
+    const borrador = datos as {
+      rutina?: unknown;
+      diaActivo?: unknown;
+    };
+
+    if (typeof borrador.diaActivo !== 'string') return null;
+
+    const rutina = normalizarRutina(borrador.rutina);
     if (!rutina) return null;
 
     const dias = rutina.planes[rutina.modo];
-    const diaActivo = dias.some((dia) => dia.id === datos.diaActivo)
-      ? datos.diaActivo
+
+    const diaActivo = dias.some(
+      (dia) => dia.id === borrador.diaActivo,
+    )
+      ? borrador.diaActivo
       : dias[0].id;
 
     return { rutina, diaActivo };
@@ -48,13 +74,19 @@ const cargarBorrador = () => {
   }
 };
 
-const renumerar = (lista) =>
+const renumerar = (lista: DiaRutina[]): DiaRutina[] =>
   lista.map((dia, indice) => ({ ...dia, nombre: `Día ${indice + 1}` }));
+
+  type CampoRutina = 'id' | 'nombre' | 'objetivo';
+
+  type CampoEjercicio = 'series' | 'reps' | 'descanso';
+
+  type Direccion = -1 | 1;
 
   export function useRutina() {
     const [inicial] = useState(cargarBorrador);
-    const [rutina, setRutina] = useState(inicial?.rutina ?? RUTINA_INICIAL);
-    const [diaActivo, setDiaActivo] = useState(inicial?.diaActivo ?? DIA_INICIAL);
+    const [rutina, setRutina] = useState<Rutina>(inicial?.rutina ?? RUTINA_INICIAL);
+    const [diaActivo, setDiaActivo] = useState<string>(inicial?.diaActivo ?? DIA_INICIAL);
 
     useEffect(() => {
       try {
@@ -69,12 +101,12 @@ const renumerar = (lista) =>
 
     const dias = rutina.planes[rutina.modo];
 
-    const cambiarModo = (nuevoModo) => {
+    const cambiarModo = (nuevoModo: ModoRutina) => {
       setRutina((prev) => ({ ...prev, modo: nuevoModo }));
       setDiaActivo(rutina.planes[nuevoModo][0].id);
     };
 
-    const actualizarDias = (cambiar) => {
+    const actualizarDias = (cambiar: (diasActuales: DiaRutina[]) => DiaRutina[],) => {
       setRutina((prev) => ({
         ...prev,
         planes: {
@@ -84,10 +116,10 @@ const renumerar = (lista) =>
       }));
     };
 
-    const agregarEjercicio = (ejercicioId, diaId = diaActivo, antesDeUid = null) => {
+    const agregarEjercicio = (ejercicioId: number, diaId: string = diaActivo, antesDeUid: string | null = null) => {
       const esTiempo = ejercicioPorId(ejercicioId)?.tipo === 'tiempo';
 
-      const nuevo = {
+      const nuevo: EjercicioRutina = {
         uid: crypto.randomUUID(),
         ejercicioId,
         series: 3,
@@ -109,7 +141,7 @@ const renumerar = (lista) =>
     );
     };
 
-    const cambiarDato = (campo, valor) => {
+    const cambiarDato = (campo: CampoRutina, valor: Rutina[CampoRutina]) => {
       setRutina((prev) => ({ ...prev, [campo]: valor }));
     };
 
@@ -126,7 +158,7 @@ const renumerar = (lista) =>
       setDiaActivo(nuevoDia.id);
     };
 
-    const eliminarDia = (diaId) => {
+    const eliminarDia = (diaId: string) => {
       if (dias.length <= 1) return;
 
       actualizarDias((diasActuales) =>
@@ -134,11 +166,12 @@ const renumerar = (lista) =>
       );
 
       if (diaActivo === diaId) {
-        setDiaActivo(dias.find((dia) => dia.id !== diaId).id);
+        const siguiente = dias.find((dia) => dia.id !== diaId);
+        if (siguiente) setDiaActivo(siguiente.id);
       }
     };
 
-    const actualizarEjercicio = (diaId, uid, campo, valor) => {
+    const actualizarEjercicio = (diaId: string, uid: string, campo: CampoEjercicio, valor: number | '',) => {
       actualizarDias((diasActuales) =>
         diasActuales.map((dia) =>
           dia.id === diaId
@@ -153,7 +186,7 @@ const renumerar = (lista) =>
       );
     };
 
-    const eliminarEjercicio = (diaId, uid) => {
+    const eliminarEjercicio = (diaId: string, uid: string) => {
       actualizarDias((diasActuales) =>
         diasActuales.map((dia) =>
           dia.id === diaId
@@ -166,7 +199,7 @@ const renumerar = (lista) =>
       );
     };
 
-    const moverEjercicio = (diaId, uid, direccion) => {
+    const moverEjercicio = (diaId: string, uid: string, direccion: Direccion) => {
       actualizarDias((diasActuales) =>
         diasActuales.map((dia) => {
           if (dia.id !== diaId) return dia;
@@ -184,7 +217,7 @@ const renumerar = (lista) =>
       );
     };
 
-    const reubicarEjercicio = (uid, diaDestinoId, sobreUid, debajo) => {
+    const reubicarEjercicio = (uid: string, diaDestinoId: string, sobreUid: string | null, debajo: boolean,) => {
       actualizarDias((diasActuales) => {
         const diaOrigen = diasActuales.find((dia) =>
           dia.ejercicios.some((item) => item.uid === uid)
@@ -211,6 +244,7 @@ const renumerar = (lista) =>
 
         // Otro día: se quita del origen y se inserta en el destino
         const movido = diaOrigen.ejercicios.find((item) => item.uid === uid);
+          if (!movido) return diasActuales;
 
         return diasActuales.map((dia) => {
           if (dia.id === diaOrigen.id) {
@@ -240,7 +274,7 @@ const renumerar = (lista) =>
       setDiaActivo(DIA_INICIAL);
     };
 
-    const cargarRutina = (guardada) => {
+    const cargarRutina = (guardada: Rutina) => {
       const normalizada = normalizarRutina(guardada);
       if (!normalizada) return;
 
@@ -248,7 +282,7 @@ const renumerar = (lista) =>
       setDiaActivo(normalizada.planes[normalizada.modo][0].id);
     };
 
-    const reemplazarPlan = (nuevosDias, nombreSugerido) => {
+    const reemplazarPlan = (nuevosDias: DiaRutina[], nombreSugerido: string) => {
       setRutina((prev) => ({
         ...prev,
         nombre: prev.nombre.trim() === '' ? nombreSugerido : prev.nombre,

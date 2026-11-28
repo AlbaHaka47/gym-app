@@ -4,13 +4,26 @@ import { useSearchParams } from 'react-router-dom';
 import Filters from '../components/training/Filters';
 import ExerciseList from '../components/training/ExerciseList';
 import SearchBar from '../components/SearchBar'; 
+import type { Lugar } from '../types/exercise';
+import type { FiltrosEjercicio } from '../utils/filtrarEjercicios';
 import '../assets/Entrenamientos.css';
+
+const LUGARES_VALIDOS: Lugar[] = [
+  'casa',
+  'gimnasio',
+  'aire-libre',
+];
 
 function Entrenamientos() {
   const [searchParams] = useSearchParams();
-  const lugarInicial = searchParams.get('lugar') || 'todos';
+  const lugarParametro = searchParams.get('lugar');
 
-  const [filtros, setFiltros] = useState({
+  const lugarInicial: Lugar | 'todos' =
+    lugarParametro && LUGARES_VALIDOS.includes(lugarParametro as Lugar)
+      ? (lugarParametro as Lugar)
+      : 'todos';
+
+  const [filtros, setFiltros] = useState<FiltrosEjercicio>({
     lugar: lugarInicial,
     dificultad: "todas",
     musculos: [],

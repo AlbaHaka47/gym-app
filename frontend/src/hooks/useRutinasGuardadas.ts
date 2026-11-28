@@ -1,24 +1,31 @@
 import { useState, useEffect } from 'react';
 import { normalizarRutina } from '../utils/normalizarRutina';
+import type { Rutina } from '../types/routine';
 
 const CLAVE = 'anywherefit:rutinas';
 
-const cargar = () => {
+const esRutinaGuardada = (rutina: Rutina | null): rutina is RutinaGuardada =>
+  rutina !== null && typeof rutina.id === 'string';
+
+type RutinaGuardada = Rutina & {
+  id: string;
+  guardadaEn: string;
+};
+
+const cargar = (): RutinaGuardada[] => {
   try {
     const texto = localStorage.getItem(CLAVE);
     const lista = texto ? JSON.parse(texto) : [];
     if (!Array.isArray(lista)) return [];
 
-    return lista
-      .map(normalizarRutina)
-      .filter((rutina) => rutina && typeof rutina.id === 'string');
+    return lista.map(normalizarRutina).filter(esRutinaGuardada);
   } catch {
     return [];
   }
 };
 
 export function useRutinasGuardadas() {
-  const [rutinas, setRutinas] = useState(cargar);
+  const [rutinas, setRutinas] = useState<RutinaGuardada[]>(cargar);
 
   useEffect(() => {
     try {
@@ -28,9 +35,9 @@ export function useRutinasGuardadas() {
     }
   }, [rutinas]);
 
-  const guardarRutina = (rutina) => {
+  const guardarRutina = (rutina: Rutina): string => {
     const id = rutina.id ?? crypto.randomUUID();
-    const copia = { ...rutina, id, guardadaEn: new Date().toISOString() };
+    const copia: RutinaGuardada = { ...rutina, id, guardadaEn: new Date().toISOString() };
 
     setRutinas((prev) =>
       prev.some((r) => r.id === id)
@@ -41,7 +48,7 @@ export function useRutinasGuardadas() {
     return id;
   };
 
-  const eliminarRutina = (id) => {
+  const eliminarRutina = (id: string) => {
     setRutinas((prev) => prev.filter((r) => r.id !== id));
   };
 

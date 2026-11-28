@@ -3,14 +3,14 @@ export const LUGARES = [
   { value: "casa", label: "Casa" },
   { value: "gimnasio", label: "Gimnasio" },
   { value: "aire-libre", label: "Aire libre" },
-];
+] as const;
 
 export const DIFICULTADES = [
   { value: "todas", label: "Todas" },
   { value: "principiante", label: "Principiante" },
   { value: "intermedio", label: "Intermedio" },
   { value: "avanzado", label: "Avanzado" },
-];
+] as const;
 
 export const GRUPOS_MUSCULARES = [
   {
@@ -37,7 +37,7 @@ export const GRUPOS_MUSCULARES = [
       { value: "abdominales", label: "Abdominales" },
     ],
   },
-];
+] as const;
 
 export const EQUIPAMIENTO = [
   { value: "sin-equipamiento", label: "Sin equipamiento" },
@@ -47,4 +47,4 @@ export const EQUIPAMIENTO = [
   { value: "paralelas", label: "Paralelas" },
   { value: "gomas", label: "Gomas" },
   { value: "otros", label: "Otros" },
-];
+] as const;

@@ -1,4 +1,6 @@
-const exercises = [
+import type { Exercise } from '../types/exercise';
+
+const exercises: Exercise[] = [
   {
     id: 1,
     nombre: "Press de banca",

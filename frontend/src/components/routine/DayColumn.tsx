@@ -1,8 +1,26 @@
+import type { MouseEvent } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import RoutineExercise from './RoutineExercise';
 import { ejercicioPorId } from '../../utils/ejercicioPorId';
+import type { DiaRutina, CampoEjercicioRutina, } from '../../types/routine';
 import '../../assets/DayColumn.css';
+
+interface DayColumnProps {
+  dia: DiaRutina;
+  activo: boolean;
+  resaltado: boolean;
+  onSelect: () => void;
+  onUpdate: (
+    diaId: string,
+    uid: string,
+    campo: CampoEjercicioRutina,
+    valor: number | ''
+  ) => void;
+  onDelete: (diaId: string, uid: string) => void;
+  onMove: (diaId: string, uid: string, direccion: -1 | 1) => void;
+  onRemove?: () => void;
+}
 
 function DayColumn({
   dia,
@@ -13,20 +31,20 @@ function DayColumn({
   onDelete,
   onMove,
   onRemove,
-}) {
+}): DayColumnProps {
   const { setNodeRef } = useDroppable({
     id: dia.id,
     data: { type: 'dia' },
   });
 
-  const handleRemove = (e) => {
+  const handleRemove = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
 
     const confirmado =
       dia.ejercicios.length === 0 ||
       window.confirm(`¿Eliminar ${dia.nombre} y sus ejercicios?`);
 
-    if (confirmado) onRemove();
+    if (confirmado) onRemove?.();
   };
 
   return (

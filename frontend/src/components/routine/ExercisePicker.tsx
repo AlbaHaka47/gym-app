@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { FiltrosEjercicio } from '../../utils/filtrarEjercicios';
 import exercises from '../../data/exercises';
 import { LUGARES, DIFICULTADES } from '../../data/filterOptions';
 import { filtrarEjercicios } from '../../utils/filtrarEjercicios';
@@ -9,7 +10,7 @@ import DraggableExercise from './DraggableExercise';
 import '../../assets/ExercisePicker.css';
 
 function ExercisePicker({ diaActivoNombre, onAdd }) {
-  const [filtros, setFiltros] = useState({
+  const [filtros, setFiltros] = useState<FiltrosEjercicio>({
     lugar: "todos",
     dificultad: "todas",
     musculos: [],

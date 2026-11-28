@@ -1,6 +1,13 @@
 import '../assets/SearchBar.css';
 
-function SearchBar({ value, onChange, placeholder = "Buscar ejercicio..." }) {
+interface SearchBarProps {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+}
+
+
+function SearchBar({ value, onChange, placeholder = "Buscar ejercicio..." }: SearchBarProps) {
   return (
     <div className="search-bar">
       <i className="pi pi-search" aria-hidden="true"></i>

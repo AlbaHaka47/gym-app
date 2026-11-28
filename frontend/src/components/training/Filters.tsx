@@ -1,6 +1,8 @@
 import '../../assets/Filters.css';
 
 import { Fragment } from 'react';
+import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
+
 import {
   LUGARES,
   DIFICULTADES,
@@ -8,23 +10,30 @@ import {
   EQUIPAMIENTO,
 } from '../../data/filterOptions';
 
-function Filters({ filtros, setFiltros }) {
+import type { FiltrosEjercicios } from '../../types/filters';
 
-  const handleLugar = (e) => {
+interface FiltersProps {
+  filtros: FiltrosEjercicios;
+  setFiltros: Dispatch<SetStateAction<FiltrosEjercicios>>;
+}
+
+function Filters({ filtros, setFiltros }: FiltersProps) {
+
+  const handleLugar = (e: ChangeEvent<HTMLInputElement>) => {
     setFiltros((prev) => ({
       ...prev,
       lugar: e.target.value
     }));
   };
 
-  const handleDificultad = (e) => {
+  const handleDificultad = (e: ChangeEvent<HTMLInputElement>) => {
     setFiltros((prev) => ({
       ...prev,
       dificultad: e.target.value
     }));
   };
 
-  const handleMusculo = (e) => {
+  const handleMusculo = (e: ChangeEvent<HTMLInputElement>) => {
     const musculo = e.target.value;
 
     setFiltros((prev) => ({
@@ -35,7 +44,7 @@ function Filters({ filtros, setFiltros }) {
     }));
   };
 
-  const handleEquipamiento = (e) => {
+  const handleEquipamiento = (e: ChangeEvent<HTMLInputElement>) => {
     const equipamiento = e.target.value;
 
     setFiltros((prev) => ({

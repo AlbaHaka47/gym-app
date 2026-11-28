@@ -1,10 +1,14 @@
 import { ejercicioPorId } from './ejercicioPorId';
 import { OBJETIVOS } from '../data/objetivos';
 
+import type { Rutina, DiaRutina } from '../types/routine';
+
+import type { CellDef } from 'jspdf-autotable';
+
 const MARGEN = 15;
 
 // Convierte un texto en un nombre de archivo: "Mi rutina Fuerte" -> "mi-rutina-fuerte"
-const aSlug = (texto) =>
+const aSlug = (texto: string): string =>
   texto
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -13,7 +17,7 @@ const aSlug = (texto) =>
     .replace(/^-|-$/g, '');
 
 // 75 -> "75 s", 150 -> "2 min 30 s", 120 -> "2 min"
-const formatearDescanso = (segundos) => {
+const formatearDescanso = (segundos: number | ''): string => {
   if (segundos === '' || segundos == null) return '-';
   if (segundos < 60) return `${segundos} s`;
 
@@ -23,11 +27,14 @@ const formatearDescanso = (segundos) => {
   return resto === 0 ? `${minutos} min` : `${minutos} min ${resto} s`;
 };
 
-const valorOGuion = (valor) => (valor === '' || valor == null ? '-' : String(valor));
+const valorOGuion = (valor: number | ''): string => (valor === '' || valor == null ? '-' : String(valor));
 
-const centrado = (texto) => ({ content: texto, styles: { halign: 'center' } });
+const centrado = (texto: string): CellDef => ({
+  content: texto,
+  styles: { halign: 'center' },
+});
 
-export async function exportarRutinaPdf(rutina, dias) {
+export async function exportarRutinaPdf(rutina: Rutina, dias: DiaRutina[],): Promise<void> {
   // Las librerías pesan bastante: solo se descargan cuando se pulsa el botón
   const [{ jsPDF }, { default: autoTable }] = await Promise.all([
     import('jspdf'),
@@ -61,7 +68,7 @@ export async function exportarRutinaPdf(rutina, dias) {
   doc.text(partes.join(' · '), MARGEN, 30);
 
   // --- Filas de la tabla ---
-  const filas = [];
+  const filas: (string | object)[][] = [];
 
   dias.forEach((dia) => {
     if (dia.ejercicios.length === 0) return;
@@ -78,6 +85,7 @@ export async function exportarRutinaPdf(rutina, dias) {
 
     dia.ejercicios.forEach((item) => {
       const ejercicio = ejercicioPorId(item.ejercicioId);
+      if (!ejercicio) return;
       const esTiempo = ejercicio.tipo === 'tiempo';
       const reps = valorOGuion(item.reps);
 
@@ -92,8 +100,8 @@ export async function exportarRutinaPdf(rutina, dias) {
 
   autoTable(doc, {
     startY: 36,
-    head: [['Ejercicio', centrado('Series'), centrado('Reps / Tiempo'), centrado('Descanso')]],
-    body: filas,
+    head: [['Ejercicio', centrado('Series'), centrado('Reps / Tiempo'), centrado('Descanso'),]],
+    body: filas as never[][],
     theme: 'grid',
     margin: { left: MARGEN, right: MARGEN, bottom: 20 },
     styles: { fontSize: 10, cellPadding: 3 },
@@ -101,7 +109,7 @@ export async function exportarRutinaPdf(rutina, dias) {
   });
 
   // --- Pie de página en todas las páginas ---
-  const paginas = doc.internal.getNumberOfPages();
+  const paginas = doc.getNumberOfPages();
 
   for (let i = 1; i <= paginas; i++) {
     doc.setPage(i);

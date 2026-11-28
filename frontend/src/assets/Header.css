@@ -4,7 +4,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 12vh;
+    height: 10vh;
+    max-height: 500px;
     padding: 0px 30px;
     position: relative;
 }
@@ -12,7 +13,7 @@ header {
 .logo {
     text-decoration: none;
     color: var(--turquesa);
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: bold;
 }
 
@@ -56,7 +57,7 @@ header {
     border: none;
     background-color: var(--amarillo);
     color: var(--rosa);
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: 500;
     border: 1px solid transparent;
     border-radius: 5px;

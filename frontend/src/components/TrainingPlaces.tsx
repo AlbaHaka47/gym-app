@@ -1,7 +1,15 @@
 import '../assets/TrainingPlaces.css';
 import { Link } from 'react-router-dom';
 
-const lugares = [
+interface TrainingPlace {
+  id: number;
+  title: string;
+  lugar: 'casa' | 'gimnasio' | 'aire-libre';
+  description: string;
+  icon: string;
+}
+
+const lugares: TrainingPlace[] = [
   {
     id: 1,
     title: 'En casa',
