@@ -22,6 +22,7 @@ import { generarRutina } from '../utils/generarRutina';
 import '../assets/RoutinePage.css';
 import '../assets/RoutineSetup.css';
 import '../assets/RoutineButtons.css';
+import { exportarRutinaPdf } from '../utils/exportarRutinaPdf';
 
 const MODOS = [
   { id: 'lista', label: 'Lista', icon: 'pi-list' },
@@ -71,6 +72,10 @@ function GenerarRutina() {
     cargarRutina,
     reemplazarPlan,
   } = useRutina();
+
+  const [exportando, setExportando] = useState(false);
+
+  const hayEjerciciosEnPlan = dias.some((dia) => dia.ejercicios.length > 0);
 
   const [arrastrado, setArrastrado] = useState(null);
   const [diaSobre, setDiaSobre] = useState(null);
@@ -241,6 +246,19 @@ function GenerarRutina() {
     setDiaSobre(null);
   };
 
+  const handleExportar = async () => {
+    setExportando(true);
+
+    try {
+      await exportarRutinaPdf(rutina, dias);
+    } catch (error) {
+      console.error(error);
+      setAviso('No se ha podido crear el PDF. Inténtalo de nuevo.');
+    } finally {
+      setExportando(false);
+    }
+  };
+
   return (
     <main className="routine-page">
 
@@ -395,8 +413,13 @@ function GenerarRutina() {
                   <i className="pi pi-copy" aria-hidden="true"></i> Guardar como copia
                 </button>
               )}
-              <button type="button">
-                <i className="pi pi-file-pdf" aria-hidden="true"></i> Exportar PDF
+              <button
+                type="button"
+                onClick={handleExportar}
+                disabled={!hayEjerciciosEnPlan || exportando}
+              >
+                <i className="pi pi-file-pdf" aria-hidden="true"></i>{' '}
+                {exportando ? 'Creando PDF...' : 'Exportar PDF'}
               </button>
               <button type="button" onClick={handleVaciar} disabled={!hayContenido}>
                 <i className="pi pi-eraser" aria-hidden="true"></i> Vaciar
