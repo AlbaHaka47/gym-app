@@ -20,38 +20,34 @@ interface FiltersProps {
 function Filters({ filtros, setFiltros }: FiltersProps) {
 
   const handleLugar = (e: ChangeEvent<HTMLInputElement>) => {
-    setFiltros((prev) => ({
-      ...prev,
-      lugar: e.target.value
-    }));
+    const lugar = e.target.value as FiltrosEjercicios['lugar'];
+    setFiltros((prev) => ({ ...prev, lugar }));
   };
 
   const handleDificultad = (e: ChangeEvent<HTMLInputElement>) => {
-    setFiltros((prev) => ({
-      ...prev,
-      dificultad: e.target.value
-    }));
+    const dificultad = e.target.value as FiltrosEjercicios['dificultad'];
+    setFiltros((prev) => ({ ...prev, dificultad }));
   };
 
   const handleMusculo = (e: ChangeEvent<HTMLInputElement>) => {
-    const musculo = e.target.value;
+    const musculo = e.target.value as FiltrosEjercicios['musculos'][number];
 
     setFiltros((prev) => ({
       ...prev,
       musculos: prev.musculos.includes(musculo)
         ? prev.musculos.filter((item) => item !== musculo)
-        : [...prev.musculos, musculo]
+        : [...prev.musculos, musculo],
     }));
   };
 
   const handleEquipamiento = (e: ChangeEvent<HTMLInputElement>) => {
-    const equipamiento = e.target.value;
+    const equipamiento = e.target.value as FiltrosEjercicios['equipamiento'][number];
 
     setFiltros((prev) => ({
       ...prev,
       equipamiento: prev.equipamiento.includes(equipamiento)
         ? prev.equipamiento.filter((item) => item !== equipamiento)
-        : [...prev.equipamiento, equipamiento]
+        : [...prev.equipamiento, equipamiento],
     }));
   };
 
