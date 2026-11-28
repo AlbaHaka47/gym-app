@@ -1,5 +1,16 @@
 import DayColumn from './DayColumn';
+import type { DayColumnProps } from './DayColumn';
+import type { DiaRutina } from '../../types/routine';
 import '../../assets/RoutineBoard.css';
+
+interface RoutineBoardProps
+  extends Pick<DayColumnProps, 'onUpdate' | 'onDelete' | 'onMove'> {
+  dias: DiaRutina[];
+  diaActivo: string;
+  diaSobre: string | null;
+  onSelectDay: (diaId: string) => void;
+  onRemoveDay: ((diaId: string) => void) | null;
+}
 
 function RoutineBoard({
   dias,
@@ -10,7 +21,7 @@ function RoutineBoard({
   onDelete,
   onMove,
   onRemoveDay,
-}) {
+}: RoutineBoardProps) {
   return (
     <div className="week-board">
       {dias.map((dia) => (

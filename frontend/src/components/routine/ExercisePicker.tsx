@@ -3,13 +3,19 @@ import type { FiltrosEjercicio } from '../../utils/filtrarEjercicios';
 import exercises from '../../data/exercises';
 import { LUGARES, DIFICULTADES } from '../../data/filterOptions';
 import { filtrarEjercicios } from '../../utils/filtrarEjercicios';
-import ExerciseCard from '../training/ExerciseCard';
 import SearchBar from '../SearchBar';
 import DraggableExercise from './DraggableExercise';
 
+import type { FiltrosEjercicios } from '../../types/filters';
+
 import '../../assets/ExercisePicker.css';
 
-function ExercisePicker({ diaActivoNombre, onAdd }) {
+interface ExercisePickerProps {
+  diaActivoNombre: string;
+  onAdd: (ejercicioId: number) => void;
+}
+
+function ExercisePicker({ diaActivoNombre, onAdd }: ExercisePickerProps) {
   const [filtros, setFiltros] = useState<FiltrosEjercicio>({
     lugar: "todos",
     dificultad: "todas",
@@ -18,7 +24,10 @@ function ExercisePicker({ diaActivoNombre, onAdd }) {
     busqueda: ""
   });
 
-  const cambiarFiltro = (campo, valor) => {
+  const cambiarFiltro = <K extends keyof FiltrosEjercicios>(
+    campo: K,
+    valor: FiltrosEjercicios[K]
+  ) => {
     setFiltros((prev) => ({ ...prev, [campo]: valor }));
   };
 
@@ -34,7 +43,7 @@ function ExercisePicker({ diaActivoNombre, onAdd }) {
           <select
             id="picker-lugar"
             value={filtros.lugar}
-            onChange={(e) => cambiarFiltro("lugar", e.target.value)}
+            onChange={(e) => cambiarFiltro('lugar', e.target.value as FiltrosEjercicios['lugar'])}
           >
             {LUGARES.map((opcion) => (
               <option key={opcion.value} value={opcion.value}>
@@ -49,7 +58,9 @@ function ExercisePicker({ diaActivoNombre, onAdd }) {
           <select
             id="picker-dificultad"
             value={filtros.dificultad}
-            onChange={(e) => cambiarFiltro("dificultad", e.target.value)}
+            onChange={(e) =>
+              cambiarFiltro('dificultad', e.target.value as FiltrosEjercicios['dificultad'])
+            }
           >
             {DIFICULTADES.map((opcion) => (
               <option key={opcion.value} value={opcion.value}>

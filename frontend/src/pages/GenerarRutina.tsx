@@ -24,14 +24,38 @@ import '../assets/RoutineSetup.css';
 import '../assets/RoutineButtons.css';
 import { exportarRutinaPdf } from '../utils/exportarRutinaPdf';
 
-const MODOS = [
+import type {
+  Active,
+  Announcements,
+  DragEndEvent,
+  DragOverEvent,
+  DragStartEvent,
+  Over,
+} from '@dnd-kit/core';
+import type { Exercise } from '../types/exercise';
+import type {
+  DiaRutina,
+  ModoRutina,
+  OpcionesGenerador,
+  ResultadoGenerador,
+  RutinaGuardada,
+} from '../types/routine';
+
+const MODOS: { id: ModoRutina; label: string; icon: string }[] = [
   { id: 'lista', label: 'Lista', icon: 'pi-list' },
   { id: 'semana', label: 'Semana', icon: 'pi-calendar' },
   { id: 'dias', label: 'Por días', icon: 'pi-table' },
 ];
 
-const nombreAutomatico = (opciones, modo) => {
-  const objetivo = OBJETIVOS.find((o) => o.id === opciones.objetivo)?.label.toLowerCase();
+interface ElementoArrastrado {
+  tipo: 'catalogo' | 'item';
+  ejercicio: Exercise;
+}
+
+const nombreAutomatico = (opciones: OpcionesGenerador, modo: ModoRutina): string => {
+  const objetivo =
+    OBJETIVOS.find((o) => o.id === opciones.objetivo)?.label.toLowerCase() ??
+    opciones.objetivo;
 
   return modo === 'lista'
     ? `Rutina de ${objetivo}`
@@ -39,14 +63,19 @@ const nombreAutomatico = (opciones, modo) => {
 };
 
 // A partir del elemento sobre el que está el cursor, devuelve el id del día
-const diaDeDestino = (over) => {
-  if (!over) return null;
-  const datos = over.data.current;
-  return datos.type === 'dia' ? over.id : datos.diaId;
+const diaDeDestino = (over: Over | null): string | null => {
+  const datos = over?.data.current;
+  if (!over || !datos) return null;
+  
+  return datos.type === 'dia' ? String(over.id) : datos.diaId;
 };
 
-const nombreDe = (elemento) =>
-  ejercicioPorId(elemento.data.current.ejercicioId).nombre;
+const nombreDe = (elemento: Active): string => {
+  const id: number | undefined = elemento.data.current?.ejercicioId;
+  if (id === undefined) return 'ejercicio';
+
+  return ejercicioPorId(id)?.nombre ?? 'ejercicio';
+};
 
 const INSTRUCCIONES = {
   draggable:
@@ -73,12 +102,19 @@ function GenerarRutina() {
     reemplazarPlan,
   } = useRutina();
 
+  const [ultimaGenerada, setUltimaGenerada] = useState<DiaRutina[] | null>(null);
+  const [resultadoGenerador, setResultadoGenerador] =
+    useState<Pick<ResultadoGenerador, 'avisos'> | null>(null);
+  const [arrastrado, setArrastrado] = useState<ElementoArrastrado | null>(null);
+  const [diaSobre, setDiaSobre] = useState<string | null>(null);
+
   const [exportando, setExportando] = useState(false);
 
-  const hayEjerciciosEnPlan = dias.some((dia) => dia.ejercicios.length > 0);
+  const diaActivoNombre = dias.find((d) => d.id === diaActivo)?.nombre ?? '';
 
-  const [arrastrado, setArrastrado] = useState(null);
-  const [diaSobre, setDiaSobre] = useState(null);
+  const hayEjercicios = Object.values(rutina.planes).some((plan: DiaRutina[]) =>
+    plan.some((dia) => dia.ejercicios.length > 0)
+  );
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
@@ -86,13 +122,9 @@ function GenerarRutina() {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
-  const diaActivoNombre = dias.find((d) => d.id === diaActivo).nombre;
-
   const { rutinas, guardarRutina, eliminarRutina } = useRutinasGuardadas();
   const [aviso, setAviso] = useState('');
   const [panelAbierto, setPanelAbierto] = useState(false);
-  const [ultimaGenerada, setUltimaGenerada] = useState(null);
-  const [resultadoGenerador, setResultadoGenerador] = useState(null);
 
   useEffect(() => {
     if (!aviso) return;
@@ -101,9 +133,6 @@ function GenerarRutina() {
     return () => clearTimeout(temporizador);
   }, [aviso]);
 
-  const hayEjercicios = Object.values(rutina.planes).some((plan) =>
-    plan.some((dia) => dia.ejercicios.length > 0)
-  );
   const hayContenido = rutina.nombre !== '' || hayEjercicios;
 
   const handleGuardar = () => {
@@ -128,7 +157,7 @@ function GenerarRutina() {
     setAviso(`Copia guardada como «${nombre}».`);
   };
 
-  const handleAbrir = (guardada) => {
+  const handleAbrir = (guardada: RutinaGuardada) => {
     cargarRutina(guardada);
     setAviso('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -145,7 +174,7 @@ function GenerarRutina() {
     setAviso('');
   };
 
-  const handleEliminar = (guardada) => {
+  const handleEliminar = (guardada: RutinaGuardada) => {
     if (!window.confirm(`¿Eliminar «${guardada.nombre}» de Mis rutinas?`)) return;
 
     eliminarRutina(guardada.id);
@@ -164,7 +193,7 @@ function GenerarRutina() {
     }
   };
 
-  const handleGenerar = (opciones) => {
+  const handleGenerar = (opciones: OpcionesGenerador) => {
     const planTieneEjercicios = dias.some((dia) => dia.ejercicios.length > 0);
     const sinCambios = dias === ultimaGenerada;
 
@@ -183,10 +212,10 @@ function GenerarRutina() {
     setAviso('');
   };
 
-  const nombreDia = (over) =>
-    dias.find((d) => d.id === diaDeDestino(over))?.nombre;
+  const nombreDia = (over: Over) =>
+    dias.find((d) => d.id === diaDeDestino(over))?.nombre ?? 'un día';
 
-  const anuncios = {
+  const anuncios: Announcements = {
     onDragStart({ active }) {
       return `Has cogido ${nombreDe(active)}.`;
     },
@@ -195,7 +224,9 @@ function GenerarRutina() {
       return `${nombreDe(active)} está sobre ${nombreDia(over)}.`;
     },
     onDragEnd({ active, over }) {
-      if (!over) return `Has soltado ${nombreDe(active)} fuera de los días. No se ha añadido.`;
+      if (!over) {
+        return `Has soltado ${nombreDe(active)} fuera de los días. No se ha añadido.`;
+      }
       return `Has soltado ${nombreDe(active)} en ${nombreDia(over)}.`;
     },
     onDragCancel({ active }) {
@@ -203,16 +234,21 @@ function GenerarRutina() {
     },
   };
 
-  const handleDragStart = (event) => {
-    const { type, ejercicioId } = event.active.data.current;
-    setArrastrado({ tipo: type, ejercicio: ejercicioPorId(ejercicioId) });
+  const handleDragStart = (event: DragStartEvent) => {
+    const datos = event.active.data.current;
+    if (!datos) return;
+
+    const ejercicio = ejercicioPorId(datos.ejercicioId);
+    if (!ejercicio) return;
+
+    setArrastrado({ tipo: datos.type, ejercicio });
   };
 
-  const handleDragOver = (event) => {
+  const handleDragOver = (event: DragOverEvent) => {
     setDiaSobre(diaDeDestino(event.over));
   };
 
-  const handleDragEnd = (event) => {
+  const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     setArrastrado(null);
     setDiaSobre(null);
@@ -222,9 +258,12 @@ function GenerarRutina() {
     const origen = active.data.current;
     const destino = over.data.current;
     const diaDestinoId = diaDeDestino(over);
-    const sobreUid = destino.type === 'item' ? over.id : null;
 
-    // Tarjeta del catálogo: se añade al final del día de destino
+    if (!origen || !destino || !diaDestinoId) return;
+
+    const sobreUid = destino.type === 'item' ? String(over.id) : null;
+
+    // Tarjeta del catálogo: se añade en el día de destino
     if (origen.type === 'catalogo') {
       agregarEjercicio(origen.ejercicioId, diaDestinoId, sobreUid);
       return;
@@ -238,7 +277,7 @@ function GenerarRutina() {
       ? trasladado.top > over.rect.top + over.rect.height / 2
       : false;
 
-    reubicarEjercicio(active.id, diaDestinoId, sobreUid, debajo);
+    reubicarEjercicio(String(active.id), diaDestinoId, sobreUid, debajo);
   };
 
   const handleDragCancel = () => {
@@ -416,7 +455,7 @@ function GenerarRutina() {
               <button
                 type="button"
                 onClick={handleExportar}
-                disabled={!hayEjerciciosEnPlan || exportando}
+                disabled={!hayEjercicios || exportando}
               >
                 <i className="pi pi-file-pdf" aria-hidden="true"></i>{' '}
                 {exportando ? 'Creando PDF...' : 'Exportar PDF'}

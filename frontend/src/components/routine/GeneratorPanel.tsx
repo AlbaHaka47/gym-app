@@ -4,21 +4,33 @@ import { NIVELES } from '../../data/generadorConfig';
 import { OBJETIVOS } from '../../data/objetivos';
 import '../../assets/GeneratorPanel.css';
 
-const LUGARES_GENERADOR = LUGARES.filter((l) => l.value !== 'todos');
-const OPCIONES_DIAS = [2, 3, 4, 5];
+import type { FormEvent } from 'react';
+import type { ModoRutina, ObjetivoId, OpcionesGenerador } from '../../types/routine';
 
-function GeneratorPanel({ objetivo, modo, onGenerate, onClose }) {
-  const [opciones, setOpciones] = useState({
+const LUGARES_GENERADOR = LUGARES.filter((l) => l.value !== 'todos');
+const OPCIONES_DIAS = [2, 3, 4, 5] as const;
+
+interface GeneratorPanelProps {
+  objetivo: ObjetivoId;
+  modo: ModoRutina;
+  onGenerate: (opciones: OpcionesGenerador) => void;
+  onClose: () => void;
+}
+
+type OpcionesPanel = Omit<OpcionesGenerador, 'objetivo'>;
+
+function GeneratorPanel({ objetivo, modo, onGenerate, onClose }: GeneratorPanelProps) {
+  const [opciones, setOpciones] = useState<OpcionesPanel>({
     lugar: 'gimnasio',
     nivel: 'intermedio',
     diasPorSemana: 3,
   });
 
-  const cambiar = (campo, valor) => {
+  const cambiar = <K extends keyof OpcionesPanel>(campo: K, valor: OpcionesPanel[K]) => {
     setOpciones((prev) => ({ ...prev, [campo]: valor }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onGenerate({ ...opciones, objetivo });
   };
@@ -42,7 +54,7 @@ function GeneratorPanel({ objetivo, modo, onGenerate, onClose }) {
           <select
             id="gen-lugar"
             value={opciones.lugar}
-            onChange={(e) => cambiar('lugar', e.target.value)}
+            onChange={(e) => cambiar('lugar', e.target.value as OpcionesPanel['lugar'])}
           >
             {LUGARES_GENERADOR.map((lugar) => (
               <option key={lugar.value} value={lugar.value}>
@@ -57,7 +69,7 @@ function GeneratorPanel({ objetivo, modo, onGenerate, onClose }) {
           <select
             id="gen-nivel"
             value={opciones.nivel}
-            onChange={(e) => cambiar('nivel', e.target.value)}
+            onChange={(e) => cambiar('nivel', e.target.value as OpcionesPanel['nivel'])}
           >
             {NIVELES.map((nivel) => (
               <option key={nivel.id} value={nivel.id}>
@@ -73,7 +85,9 @@ function GeneratorPanel({ objetivo, modo, onGenerate, onClose }) {
             <select
               id="gen-dias"
               value={opciones.diasPorSemana}
-              onChange={(e) => cambiar('diasPorSemana', Number(e.target.value))}
+              onChange={(e) =>
+                cambiar('diasPorSemana', Number(e.target.value) as OpcionesPanel['diasPorSemana'])
+              }
             >
               {OPCIONES_DIAS.map((dias) => (
                 <option key={dias} value={dias}>

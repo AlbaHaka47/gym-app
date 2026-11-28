@@ -58,3 +58,5 @@ export interface RutinaGuardada extends Omit<Rutina, 'id'> {
 }
 
 export type CampoEjercicioRutina = 'series' | 'reps' | 'descanso';
+
+export type Direccion = -1 | 1;

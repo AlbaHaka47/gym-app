@@ -1,7 +1,14 @@
 import { useDraggable } from '@dnd-kit/core';
 import ExerciseCard from '../training/ExerciseCard';
 
-function DraggableExercise({ exercise, onAdd }) {
+import type { Exercise } from '../../types/exercise';
+
+interface DraggableExerciseProps {
+  exercise: Exercise;
+  onAdd: (ejercicioId: number) => void;
+}
+
+function DraggableExercise({ exercise, onAdd }: DraggableExerciseProps) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: `ejercicio-${exercise.id}`,
     data: { type: 'catalogo', ejercicioId: exercise.id },

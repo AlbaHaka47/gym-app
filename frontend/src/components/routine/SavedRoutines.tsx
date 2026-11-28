@@ -1,15 +1,17 @@
 import '../../assets/SavedRoutines.css';
 import { OBJETIVOS } from '../../data/objetivos';
 
+import type { Rutina, RutinaGuardada } from '../../types/routine';
+
 const NOMBRES_MODO = { lista: 'Lista', semana: 'Semana', dias: 'Por días' };
 
-const contarEjercicios = (rutina) =>
+const contarEjercicios = (rutina: Rutina) =>
   rutina.planes[rutina.modo].reduce(
     (total, dia) => total + dia.ejercicios.length,
     0
   );
 
-const formatearFecha = (iso) =>
+const formatearFecha = (iso?: string) =>
   iso
     ? new Date(iso).toLocaleDateString('es-ES', {
         day: 'numeric',
@@ -18,7 +20,14 @@ const formatearFecha = (iso) =>
       })
     : '';
 
-function SavedRoutines({ rutinas, idActual, onOpen, onDelete }) {
+interface SavedRoutinesProps {
+  rutinas: RutinaGuardada[];
+  idActual: string | null;
+  onOpen: (rutina: RutinaGuardada) => void;
+  onDelete: (rutina: RutinaGuardada) => void;
+}
+
+function SavedRoutines({ rutinas, idActual, onOpen, onDelete }: SavedRoutinesProps) {
   return (
     <section className="saved">
       <h2>Mis rutinas</h2>
