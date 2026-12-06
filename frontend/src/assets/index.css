@@ -6,7 +6,12 @@
     --amarillo: #fee440;
     --texto: #ffffff;
 
-    font-family: Verdana, serif;
+    --texto-suave: rgba(255, 255, 255, 0.6);
+    --borde: rgba(255, 255, 255, 0.08);
+    --radio-card: 16px;
+    --radio-pildora: 999px;
+
+    font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * {
@@ -16,8 +21,11 @@
 }
 
 body {
+    min-height: 100vh;
+    color: var(--texto);
     background-color: var(--bg-oscuro);
-
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(0, 245, 212, 0.1), transparent 40%),
+        radial-gradient(circle at 92% 18%, rgba(255, 0, 127, 0.08), transparent 35%);
+    background-attachment: fixed;
 }
-
-
