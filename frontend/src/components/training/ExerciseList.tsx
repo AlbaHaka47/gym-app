@@ -1,26 +1,24 @@
-import exercises from '../../data/exercises';
-import { filtrarEjercicios } from '../../utils/filtrarEjercicios';
 import ExerciseCard from './ExerciseCard';
-import type { FiltrosEjercicios } from '../../types/filters';
+import type { Exercise } from '../../types/exercise';
 
 interface ExerciseListProps {
-  filtros: FiltrosEjercicios;
+  ejercicios: Exercise[];
 }
 
-function ExerciseList({ filtros }: ExerciseListProps) {
-  const ejerciciosFiltrados = filtrarEjercicios(exercises, filtros);
-
-  if (ejerciciosFiltrados.length === 0) {
-    return <p>No hay ejercicios con esos filtros.</p>;
+function ExerciseList({ ejercicios }: ExerciseListProps) {
+  if (ejercicios.length === 0) {
+    return (
+      <div className="exercise-empty">
+        <i className="pi pi-search" aria-hidden="true"></i>
+        <p>No hay ejercicios con esos filtros.</p>
+      </div>
+    );
   }
 
   return (
     <div className="exercise-grid">
-      {ejerciciosFiltrados.map((exercise) => (
-        <ExerciseCard
-          key={exercise.id}
-          exercise={exercise}
-        />
+      {ejercicios.map((exercise) => (
+        <ExerciseCard key={exercise.id} exercise={exercise} />
       ))}
     </div>
   );

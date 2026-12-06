@@ -52,9 +52,7 @@ function Filters({ filtros, setFiltros }: FiltersProps) {
   };
 
   return (
-    <aside className="filters">
-
-      <h2>Filtros</h2>
+    <section id="panel-filtros" className="filters" aria-label="Filtros avanzados"> 
 
       <section className="filter-group">
         <h3>Lugar</h3>
@@ -132,7 +130,7 @@ function Filters({ filtros, setFiltros }: FiltersProps) {
         ))}
       </section>
 
-    </aside>
+    </section>
   );
 }
 

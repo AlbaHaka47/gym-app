@@ -41,6 +41,9 @@ export function filtrarEjercicios(ejercicios: Exercise[], filtros: FiltrosEjerci
       !filtros.busqueda ||
       normalizar(e.nombre).includes(normalizar(filtros.busqueda.trim()));
 
-    return lugarOk && dificultadOk && musculosOk && equipamientoOk && busquedaOk;
+    const grupoOk =
+      filtros.grupo === 'todos' || e.grupoMuscular === filtros.grupo;
+
+    return lugarOk && dificultadOk && grupoOk && musculosOk && equipamientoOk && busquedaOk;
   });
 }

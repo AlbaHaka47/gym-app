@@ -1,49 +1,49 @@
 .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 24px;
+    padding: 24px;
     background-color: var(--card-bg);
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border: 1px solid #333;
-    border-radius: 5px;
-    gap: 15px;
-}
-
-.filters h3 {
-    color: var(--amarillo);
-    
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-card);
 }
 
 .filter-group {
     display: flex;
     flex-direction: column;
     gap: 10px;
-
 }
 
-.places, .difficulty, .muscles, .equipment {
-    display: flex;
-    flex-direction: row;
-    margin: 5px 20px;
-    gap: 5px;
-}
-
-.muscles input {
-    margin-left: 40px;
+.filters h3 {
+    color: var(--amarillo);
+    font-size: 1rem;
 }
 
 .filters h4 {
+    margin-top: 6px;
     color: var(--turquesa);
-    margin-left: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.places,
+.difficulty,
+.muscles,
+.equipment {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .filters input {
-    width: 20px;
-}
-
-.filters input:checked {
+    width: 18px;
+    height: 18px;
     accent-color: var(--rosa);
+    cursor: pointer;
 }
 
 .filters label {
     color: var(--texto);
+    font-size: 0.9rem;
+    cursor: pointer;
 }
