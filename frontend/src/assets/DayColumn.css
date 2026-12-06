@@ -1,4 +1,6 @@
 .day-column {
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.02);
     border: 1px dashed var(--rosa);
     border-radius: 12px;
     padding: 10px;
@@ -35,4 +37,24 @@
     color: var(--texto);
     opacity: 0.5;
     font-size: 0.9rem;
+}
+
+.day-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background-color: rgba(0, 245, 212, 0.15);
+    color: var(--turquesa);
+    border-radius: var(--radio-pildora);
+    font-size: 0.75rem;
+    font-weight: 700;
 }

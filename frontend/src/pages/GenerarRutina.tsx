@@ -23,6 +23,7 @@ import '../assets/RoutinePage.css';
 import '../assets/RoutineSetup.css';
 import '../assets/RoutineButtons.css';
 import { exportarRutinaPdf } from '../utils/exportarRutinaPdf';
+import RoutineSummary from '../components/routine/RoutineSummary';
 
 import type {
   Active,
@@ -488,6 +489,8 @@ function GenerarRutina() {
           ) : null}
         </DragOverlay>
       </DndContext>
+
+      <RoutineSummary dias={dias} />
 
       <SavedRoutines
         rutinas={rutinas}

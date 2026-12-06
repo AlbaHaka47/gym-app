@@ -1,27 +1,33 @@
+import type { ChangeEvent } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-
-import type { ChangeEvent } from 'react';
-
-import '../../assets/RoutineExercise.css';
-
-import type {
-  EjercicioRutina,
-  CampoEjercicioRutina,
-} from '../../types/routine';
 import type { Exercise } from '../../types/exercise';
+import type {
+  CampoEjercicioRutina,
+  Direccion,
+  EjercicioRutina,
+} from '../../types/routine';
+import '../../assets/RoutineExercise.css';
 
 interface RoutineExerciseProps {
   item: EjercicioRutina;
   diaId: string;
   ejercicio: Exercise;
-  onChange: (campo: CampoEjercicioRutina, valor: number | '') => void;
+  onChange: (campo: CampoEjercicioRutina, valor: EjercicioRutina['series']) => void;
   onDelete: () => void;
-  onMove: (direccion: -1 | 1) => void;
+  onMove: (direccion: Direccion) => void;
   isFirst: boolean;
   isLast: boolean;
 }
 
+interface ConfigChip {
+  campo: CampoEjercicioRutina;
+  etiqueta: string;
+  nombreAccesible: string;
+  min: number;
+  max: number;
+  paso: number;
+}
 
 function RoutineExercise({
   item,
@@ -52,12 +58,39 @@ function RoutineExercise({
     transition,
   };
 
+  const esTiempo = ejercicio.tipo === 'tiempo';
+
+  const chips: ConfigChip[] = [
+    {
+      campo: 'series',
+      etiqueta: 'series',
+      nombreAccesible: 'Series',
+      min: 1,
+      max: 10,
+      paso: 1,
+    },
+    {
+      campo: 'reps',
+      etiqueta: esTiempo ? 'seg.' : 'reps',
+      nombreAccesible: esTiempo ? 'Segundos' : 'Repeticiones',
+      min: 1,
+      max: esTiempo ? 300 : 50,
+      paso: esTiempo ? 5 : 1,
+    },
+    {
+      campo: 'descanso',
+      etiqueta: 's desc.',
+      nombreAccesible: 'Descanso en segundos',
+      min: 0,
+      max: 300,
+      paso: 5,
+    },
+  ];
+
   const handleChange = (campo: CampoEjercicioRutina) => (e: ChangeEvent<HTMLInputElement>) => {
     const texto = e.target.value;
-    onChange(campo, texto === "" ? "" : Number(texto));
+    onChange(campo, texto === '' ? '' : Number(texto));
   };
-
-  const esTiempo = ejercicio.tipo === 'tiempo';
 
   return (
     <li
@@ -111,44 +144,22 @@ function RoutineExercise({
         </div>
       </div>
 
-      <div className="routine-exercise-fields">
-        <label>
-          Series
-          <input
-            type="number"
-            min="1"
-            max="10"
-            value={item.series}
-            onChange={handleChange("series")}
-            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
-          />
-        </label>
-
-        <label>
-          {esTiempo ? 'Seg.' : 'Reps'}
-          <input
-            type="number"
-            min="1"
-            max={esTiempo ? 300 : 50}
-            step={esTiempo ? 5 : 1}
-            value={item.reps}
-            onChange={handleChange("reps")}
-            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
-          />
-        </label>
-
-        <label>
-          Desc. (s)
-          <input
-            type="number"
-            min="0"
-            max="300"
-            step="5"
-            value={item.descanso}
-            onChange={handleChange("descanso")}
-            onWheel={(e: React.WheelEvent<HTMLInputElement>) => e.currentTarget.blur()}
-          />
-        </label>
+      <div className="routine-exercise-chips">
+        {chips.map((chip) => (
+          <label key={chip.campo} className="chip-field">
+            <input
+              type="number"
+              min={chip.min}
+              max={chip.max}
+              step={chip.paso}
+              value={item[chip.campo]}
+              aria-label={`${chip.nombreAccesible} de ${ejercicio.nombre}`}
+              onChange={handleChange(chip.campo)}
+              onWheel={(e) => e.currentTarget.blur()}
+            />
+            <span>{chip.etiqueta}</span>
+          </label>
+        ))}
       </div>
     </li>
   );

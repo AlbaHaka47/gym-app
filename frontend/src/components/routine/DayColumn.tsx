@@ -59,8 +59,14 @@ function DayColumn({
       className={`day-column ${activo ? 'activo' : ''} ${resaltado ? 'over' : ''}`}
       onClick={onSelect}
     >
-      <div className="day-header">
+    <div className="day-header">
+      <div className="day-title">
         <h3>{dia.nombre}</h3>
+        {dia.ejercicios.length > 0 && (
+          <span className="day-count" title={`${dia.ejercicios.length} ejercicios`}>
+            {dia.ejercicios.length}
+          </span>
+        )}
 
         {onRemove && (
           <button

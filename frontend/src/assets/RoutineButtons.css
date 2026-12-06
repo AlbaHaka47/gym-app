@@ -1,5 +1,4 @@
 /* Botones amarillos en forma de pastilla */
-.mode-buttons button,
 .routine-actions button,
 .btn-generate,
 .btn-add,
@@ -20,7 +19,6 @@
     transition: transform 0.2s, background-color 0.2s;
 }
 
-.mode-buttons button:hover,
 .routine-actions button:hover:not(disabled),
 .btn-generate:hover,
 .btn-add:hover,
@@ -28,10 +26,6 @@
 .btn-open:hover,
 .generator-actions button:hover {
     transform: scale(1.05);
-    background-color: var(--turquesa);
-}
-
-.mode-buttons button.activo {
     background-color: var(--turquesa);
 }
 
