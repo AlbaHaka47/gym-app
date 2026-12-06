@@ -1,0 +1,41 @@
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: var(--radio-pildora);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--amarillo);
+    color: #000;
+    border: 1px solid var(--amarillo);
+}
+
+.btn-primary:hover {
+    background-color: var(--turquesa);
+    border-color: var(--turquesa);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+
+.btn-secondary:hover {
+    color: var(--turquesa);
+    border-color: var(--turquesa);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+    outline: 2px solid var(--turquesa);
+    outline-offset: 3px;
+}

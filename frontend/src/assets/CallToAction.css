@@ -1,0 +1,39 @@
+.cta {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 30px 60px;
+}
+
+.cta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 56px 24px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(0, 245, 212, 0.16), transparent 50%),
+        radial-gradient(circle at 85% 100%, rgba(255, 0, 127, 0.16), transparent 50%),
+        var(--card-bg);
+    border: 1px solid var(--borde);
+    border-radius: 28px;
+}
+
+.cta-card h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+}
+
+.cta-card p {
+    max-width: 460px;
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}

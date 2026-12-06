@@ -1,60 +1,88 @@
 .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 70px 30px 50px;
+}
+
+.hero-content {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.hero-tag {
+    display: inline-flex;
     align-items: center;
-    padding: 50px;
-    gap: 20px
+    gap: 10px;
+    padding: 7px 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--texto-suave);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pildora);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.hero-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--turquesa);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--turquesa);
 }
 
 .hero h1 {
-    font-size: 4rem;
-    font-weight: bold;
-    color: var(--rosa);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
 }
 
-.hero-tag, .hero p {
-    font-size: 1.2rem;
-    color: var(--texto);
+.hero-accent {
+    background: linear-gradient(90deg, var(--turquesa), var(--rosa));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.buttons {
+.hero p {
+    max-width: 480px;
+    color: var(--texto-suave);
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.hero-stats {
     display: flex;
-    justify-content: center;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 28px;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--borde);
+    list-style: none;
 }
 
-.button {
-    display: inline-block;
-    background-color: var(--amarillo);
-    color: #000;
-    text-decoration: none;
-    font-size: 1.1rem;
-    font-weight: bold;
-    padding: 12px 30px;
-    border-radius: 25px;
-    transition: 
-        transform 0.2s, 
-        background-color 0.2s;
+.hero-stats strong {
+    display: block;
+    color: var(--turquesa);
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
 }
 
-.button:hover {
-    transform: scale(1.05);
-    background-color: var(--turquesa);
+.hero-stats span {
+    color: var(--texto-suave);
+    font-size: 0.85rem;
 }
 
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2.3rem;
-    }
-
-    .hero-tag, .hero p {
-        font-size: 1rem;
-    }
-
-    .button {
-        font-size: 1rem;
-        padding: 12px 15px;
-        
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
     }
 }
