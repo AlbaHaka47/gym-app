@@ -1,42 +1,51 @@
-import '../assets/Header.css';
-import { Link } from 'react-router-dom';
-
 import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import '../assets/Header.css';
+
+const ENLACES = [
+  { to: '/entrenamientos', label: 'Entrenamientos', icon: 'pi-bolt' },
+  { to: '/generar-rutina', label: 'Generar rutina', icon: 'pi-sliders-h' },
+  { to: '/calculadoras', label: 'Calculadoras', icon: 'pi-calculator' },
+];
 
 function Header() {
-  const [menuAbierto, setMenuAbierto] = useState<boolean>(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
 
-  const toggleMenu = () => {
-    setMenuAbierto(!menuAbierto);
-  };
-  
   return (
     <header className="navbar">
-      <Link to="/" className="logo">
-        AnyWhereFit
-       </Link>
-      <button className="menu-toggle" onClick={toggleMenu} aria-label="Abrir menú">
-        <i className={menuAbierto ? 'pi pi-times' : 'pi pi-bars'}></i>
+      <Link to="/" className="logo" onClick={() => setMenuAbierto(false)}>
+        AnyWhere<span>Fit</span>
+      </Link>
+
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+        aria-expanded={menuAbierto}
+        aria-controls="menu-principal"
+        onClick={() => setMenuAbierto((abierto) => !abierto)}
+      >
+        <i className={menuAbierto ? 'pi pi-times' : 'pi pi-bars'} aria-hidden="true"></i>
       </button>
-      <nav className={menuAbierto ? 'nav-menu abierto' : 'nav-menu'}>   
+
+      <nav
+        id="menu-principal"
+        className={menuAbierto ? 'nav-menu abierto' : 'nav-menu'}
+        aria-label="Principal"
+      >
         <ul className="nav-links">
-         <li>
-            <Link to="/entrenamientos">
-              <i className="pi pi-bolt"></i> Entrenamientos
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/generar-rutina">
-              <i className="pi pi-sliders-h"></i> Generar rutina
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/calculadoras">
-              <i className="pi pi-calculator"></i> Calculadoras
-            </Link>
-          </li>
+          {ENLACES.map((enlace) => (
+            <li key={enlace.to}>
+              <NavLink
+                to={enlace.to}
+                className={({ isActive }) => (isActive ? 'nav-link activo' : 'nav-link')}
+                onClick={() => setMenuAbierto(false)}
+              >
+                <i className={`pi ${enlace.icon}`} aria-hidden="true"></i>
+                {enlace.label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>
