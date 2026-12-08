@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import exercises from '../data/exercises';
+import GroupPills from '../components/training/GroupPills';
 import { filtrarEjercicios } from '../utils/filtrarEjercicios';
 import Filters from '../components/training/Filters';
 import ExerciseList from '../components/training/ExerciseList';
-import GroupPills from '../components/training/GroupPills';
 import SearchBar from '../components/SearchBar';
 import type { FiltrosEjercicios } from '../types/filters';
 import '../assets/Entrenamientos.css';
@@ -52,7 +52,7 @@ function Entrenamientos() {
 
       <div className="training-header">
         <div>
-          <h1>Encuentra el ejercicio que necesitas</h1>
+          <h1>Encuentra el  <span className="training-accent">ejercicio que necesitas</span></h1>
           <p>Explora ejercicios según tu lugar, nivel y equipamiento.</p>
         </div>
 
@@ -69,17 +69,6 @@ function Entrenamientos() {
           value={filtros.grupo}
           onChange={(grupo) => setFiltros((prev) => ({ ...prev, grupo }))}
         />
-
-        <button
-          type="button"
-          className="btn-filters"
-          aria-expanded={panelAbierto}
-          aria-controls="panel-filtros"
-          onClick={() => setPanelAbierto((abierto) => !abierto)}
-        >
-          <i className="pi pi-sliders-h" aria-hidden="true"></i> Más filtros
-          {avanzados > 0 && <span className="badge">{avanzados}</span>}
-        </button>
       </div>
 
       {panelAbierto && <Filters filtros={filtros} setFiltros={setFiltros} />}
@@ -98,6 +87,18 @@ function Entrenamientos() {
             Limpiar filtros
           </button>
         )}
+
+        <button
+          type="button"
+          className="btn-filters"
+          aria-expanded={panelAbierto}
+          aria-controls="panel-filtros"
+          onClick={() => setPanelAbierto((abierto) => !abierto)}
+        >
+          <i className="pi pi-sliders-h" aria-hidden="true"></i>
+          <span className="btn-filters-text">Más filtros</span>
+          {avanzados > 0 && <span className="badge">{avanzados}</span>}
+        </button>
       </div>
 
       <ExerciseList ejercicios={ejerciciosFiltrados} />

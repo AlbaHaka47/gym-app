@@ -8,17 +8,31 @@
 }
 
 .training-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: flex;   
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 20px;
 }
 
 .training-header h1 {
-    color: var(--rosa);
+    color: var(--texto);
     font-size: 2.2rem;
     letter-spacing: -0.02em;
+}
+
+.training-header .training-accent {
+     background: linear-gradient(
+        90deg,
+        #e8b8f5 0%,
+        #f5a6d8 25%,
+        #f58bbd 55%,
+        #e9a1d9 80%,
+        #d9b8f5 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .training-header p {
@@ -33,10 +47,42 @@
 
 .training-toolbar {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: leftcenter;
     align-items: center;
     gap: 12px;
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    padding: 8px 18px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--texto-suave);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pildora);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.pill:hover {
+    color: var(--texto);
+}
+
+.pill.activo {
+    color: var(--turquesa);
+    background-color: rgba(0, 245, 212, 0.12);
+    border-color: rgba(0, 245, 212, 0.35);
+}
+
+.pill:focus-visible {
+    outline: 2px solid var(--turquesa);
+    outline-offset: 2px;
 }
 
 .btn-filters {
@@ -76,8 +122,9 @@
 
 .training-results {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
+    gap: 10px;
     color: var(--texto-suave);
     font-size: 0.9rem;
 }
@@ -108,4 +155,66 @@
 
 .exercise-empty i {
     font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+    .training-page {
+        padding: 30px 20px;
+    }
+
+    .training-header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .training-header h1 {
+        font-size: clamp(1.6rem, 5vw, 1.9rem);
+        justify-content: left;
+        text-align: center;
+        max-width: 24ch;
+        margin: 0 auto;
+        text-wrap: balance;
+    }
+
+    .training-header p {
+        font-size: 1rem;
+    }
+
+    .training-search {
+        width: 100%;
+    }
+
+    .training-toolbar {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .pills {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .pill {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .btn-filters {
+        flex-shrink: 0;
+        padding: 9px 12px;
+    }
+
+    .btn-filters-text {
+        display: none;
+    }
+
+    .exercise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
 }
