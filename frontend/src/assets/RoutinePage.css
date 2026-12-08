@@ -6,7 +6,15 @@
 }
 
 .routine-header h1 {
-    color: var(--rosa);
+    background: linear-gradient(
+        90deg,
+        #ac346c 0%,
+        #977886 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;color: var(--rosa);
     font-size: 2.5rem;
 }
 
