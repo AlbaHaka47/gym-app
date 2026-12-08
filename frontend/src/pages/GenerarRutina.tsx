@@ -318,6 +318,14 @@ function GenerarRutina() {
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
+
+        <SavedRoutines
+          rutinas={rutinas}
+          idActual={rutina.id}
+          onOpen={handleAbrir}
+          onDelete={handleEliminar}
+        />
+        
         <div className="routine-layout">
 
           <ExercisePicker
@@ -492,12 +500,6 @@ function GenerarRutina() {
 
       <RoutineSummary dias={dias} />
 
-      <SavedRoutines
-        rutinas={rutinas}
-        idActual={rutina.id}
-        onOpen={handleAbrir}
-        onDelete={handleEliminar}
-      />
     </main>
   );
 }
