@@ -1,8 +1,15 @@
+.hero-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
 .btn-primary,
 .btn-secondary {
-    display: inline-flex;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     padding: 13px 26px;
     border-radius: var(--radio-pildora);
     font-size: 1rem;
@@ -38,4 +45,21 @@
 .btn-secondary:focus-visible {
     outline: 2px solid var(--turquesa);
     outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .btn-primary,
+    .btn-secondary {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding: 5px 15px;
+        border-radius: var(--radio-pildora);
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
 }
