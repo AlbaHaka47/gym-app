@@ -1,5 +1,4 @@
 import type { FiltrosEjercicios } from '../../types/filters';
-import '../../assets/GroupPills.css';
 
 type Grupo = FiltrosEjercicios['grupo'];
 

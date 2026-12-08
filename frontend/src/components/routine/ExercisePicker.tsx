@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { FiltrosEjercicio } from '../../utils/filtrarEjercicios';
 import exercises from '../../data/exercises';
 import { LUGARES, DIFICULTADES } from '../../data/filterOptions';
 import { filtrarEjercicios } from '../../utils/filtrarEjercicios';
 import SearchBar from '../SearchBar';
+import GroupPills from '../training/GroupPills';
 import DraggableExercise from './DraggableExercise';
 
 import type { FiltrosEjercicios } from '../../types/filters';
@@ -16,9 +16,10 @@ interface ExercisePickerProps {
 }
 
 function ExercisePicker({ diaActivoNombre, onAdd }: ExercisePickerProps) {
-  const [filtros, setFiltros] = useState<FiltrosEjercicio>({
+  const [filtros, setFiltros] = useState<FiltrosEjercicios>({
     lugar: "todos",
     dificultad: "todas",
+    grupo: "todos",
     musculos: [],
     equipamiento: [],
     busqueda: ""
@@ -75,6 +76,13 @@ function ExercisePicker({ diaActivoNombre, onAdd }: ExercisePickerProps) {
         value={filtros.busqueda}
         onChange={(texto) => cambiarFiltro("busqueda", texto)}
       />
+
+      <div className="training-toolbar">
+        <GroupPills
+          value={filtros.grupo}
+          onChange={(grupo) => setFiltros((prev) => ({ ...prev, grupo }))}
+        />
+      </div>
 
       <p className="picker-target">
         Añadiendo a: <strong>{diaActivoNombre}</strong>
