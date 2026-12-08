@@ -7,7 +7,7 @@ function Footer() {
       <div className="footer-content">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            AnyWhereFit
+            AnyWhere<span>Fit</span>
           </Link>
           <p>Entrena a tu ritmo. Donde quieras.</p>
         </div>

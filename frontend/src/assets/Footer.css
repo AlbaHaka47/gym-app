@@ -17,8 +17,12 @@
 .footer-logo {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--turquesa);
+  color: var(--texto);
   text-decoration: none;
+}
+
+.footer-logo span {
+    color: var(--turquesa);
 }
 
 .footer-brand p,
