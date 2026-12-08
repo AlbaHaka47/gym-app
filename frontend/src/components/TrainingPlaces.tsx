@@ -51,7 +51,7 @@ function TrainingPlaces() {
         </p>
       </div>
 
-      <div className="places-grid">
+      <div className="places-box">
         {LUGARES_TARJETAS.map((tarjeta) => (
           <Link
             key={tarjeta.id}

@@ -7,17 +7,20 @@
     padding: 50px 30px;
 }
 
-.places-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+.places-box {
+    display: flex;
+    justify-content: center;
     gap: 16px;
 }
 
 .place-card {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 10px;
-    padding: 24px;
+    padding: 28px 30px;
+    width: 220px;
     background-color: var(--card-bg);
     color: var(--texto);
     border: 1px solid var(--borde);
@@ -59,12 +62,14 @@
 .place-card p {
     color: var(--texto-suave);
     font-size: 0.95rem;
+    text-align: center;
 }
 
 .place-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     margin-top: 14px;
     padding-top: 14px;
     border-top: 1px solid var(--borde);
@@ -84,9 +89,42 @@
     transform: translateX(6px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .place-card,
-    .place-arrow {
+@media (max-width: 768px) {
+    .training-places{
+        padding: 30px 20px;
+    }
+    .place-card {
+        align-items: center;
+        padding: 10px;
         transition: none;
     }
+
+    .places-box {
+        gap: 6px;
+    }
+
+    .place-icon {
+        text-align: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 4px;
+        font-size: 1.1rem;
+    }
+
+    .place-card h3 {
+        white-space: nowrap;
+        font-size: 1.2rem;
+    }
+
+    .place-card p {
+        display: none;
+        text-align: left;
+        font-size: 0.80rem;
+    }
+
+    .place-footer {
+        display: none;
+    }
+
+
 }
