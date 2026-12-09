@@ -1,0 +1,32 @@
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    padding: 8px 18px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--texto-suave);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pildora);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.pill:hover {
+    color: var(--texto);
+}
+
+.pill.activo {
+    color: var(--turquesa);
+    background-color: rgba(0, 245, 212, 0.12);
+    border-color: rgba(0, 245, 212, 0.35);
+}
+
+.pill:focus-visible {
+    outline: 2px solid var(--turquesa);
+    outline-offset: 2px;
+}

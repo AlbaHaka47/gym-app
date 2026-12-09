@@ -67,15 +67,15 @@
 
 .routine-exercise-chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
     gap: 6px;
 }
 
 .chip-field {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
+    padding: 1px 2px;
     background-color: rgba(255, 255, 255, 0.05);
     color: var(--texto-suave);
     border: 1px solid var(--borde);
@@ -90,7 +90,7 @@
 }
 
 .chip-field input {
-    width: 4ch;
+    width: 2ch;
     padding: 0;
     background: transparent;
     color: var(--turquesa);
@@ -99,6 +99,10 @@
     font-weight: 700;
     text-align: right;
     -moz-appearance: textfield;
+}
+
+.chip-field span {
+    white-space: nowrap;
 }
 
 .chip-field input::-webkit-outer-spin-button,

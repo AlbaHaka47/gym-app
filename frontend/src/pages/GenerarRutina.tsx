@@ -326,6 +326,8 @@ function GenerarRutina() {
           onDelete={handleEliminar}
         />
         
+        <RoutineSummary dias={dias} />
+        
         <div className="routine-layout">
 
           <ExercisePicker
@@ -382,77 +384,66 @@ function GenerarRutina() {
               ))}
             </div>
 
-            <button
-              type="button"
-              className="btn-generate"
-              aria-expanded={panelAbierto}
-              aria-controls="generator-panel"
-              onClick={() => setPanelAbierto((abierto) => !abierto)}
-            >
-              <i className="pi pi-bolt" aria-hidden="true"></i> Generar automáticamente
-            </button>
-
-            {panelAbierto && (
-              <GeneratorPanel
-                objetivo={rutina.objetivo}
-                modo={rutina.modo}
-                onGenerate={handleGenerar}
-                onClose={() => setPanelAbierto(false)}
-              />
-            )}
-
-            {resultadoGenerador && (
-              <div className="generator-result" role="status">
-                <p>
-                  <i className="pi pi-check-circle" aria-hidden="true"></i> Rutina generada.
-                  Es una propuesta orientativa: ajústala a tu nivel. Pulsa Generar otra vez
-                  para obtener otra variante.
-                </p>
-
-                {resultadoGenerador.avisos.length > 0 && (
-                  <ul>
-                    {resultadoGenerador.avisos.map((texto) => (
-                      <li key={texto}>
-                        <i className="pi pi-exclamation-triangle" aria-hidden="true"></i> {texto}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <button
-                  type="button"
-                  className="btn-dismiss"
-                  aria-label="Cerrar mensaje"
-                  onClick={() => setResultadoGenerador(null)}
-                >
-                  <i className="pi pi-times" aria-hidden="true"></i>
-                </button>
-              </div>
-            )}
-
-            <RoutineBoard
-              dias={dias}
-              diaActivo={diaActivo}
-              diaSobre={diaSobre}
-              onSelectDay={setDiaActivo}
-              onUpdate={actualizarEjercicio}
-              onDelete={eliminarEjercicio}
-              onMove={moverEjercicio}
-              onRemoveDay={rutina.modo === 'dias' && dias.length > 1 ? eliminarDia : null}
-            />
-
-            {rutina.modo === 'dias' && (
+            <div className="routine-actions">
               <button
                 type="button"
-                className="btn-add-day"
-                onClick={agregarDia}
-                disabled={dias.length >= 7}
+                className="btn-generate"
+                aria-expanded={panelAbierto}
+                aria-controls="generator-panel"
+                onClick={() => setPanelAbierto((abierto) => !abierto)}
               >
-                <i className="pi pi-plus" aria-hidden="true"></i> Añadir día
+                <i className="pi pi-bolt" aria-hidden="true"></i> Generar automáticamente
               </button>
-            )}
 
-            <div className="routine-actions">
+              {panelAbierto && (
+                <GeneratorPanel
+                  objetivo={rutina.objetivo}
+                  modo={rutina.modo}
+                  onGenerate={handleGenerar}
+                  onClose={() => setPanelAbierto(false)}
+                />
+              )}
+
+              {resultadoGenerador && (
+                <div className="generator-result" role="status">
+                  <p>
+                    <i className="pi pi-check-circle" aria-hidden="true"></i> Rutina generada.
+                    Es una propuesta orientativa: ajústala a tu nivel. Pulsa Generar otra vez
+                    para obtener otra variante.
+                  </p>
+
+                  {resultadoGenerador.avisos.length > 0 && (
+                    <ul>
+                      {resultadoGenerador.avisos.map((texto) => (
+                        <li key={texto}>
+                          <i className="pi pi-exclamation-triangle" aria-hidden="true"></i> {texto}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <button
+                    type="button"
+                    className="btn-dismiss"
+                    aria-label="Cerrar mensaje"
+                    onClick={() => setResultadoGenerador(null)}
+                  >
+                    <i className="pi pi-times" aria-hidden="true"></i>
+                  </button>
+                </div>
+              )}
+
+              {rutina.modo === 'dias' && (
+                <button
+                  type="button"
+                  className="btn-add-day"
+                  onClick={agregarDia}
+                  disabled={dias.length >= 7}
+                >
+                  <i className="pi pi-plus" aria-hidden="true"></i> Añadir día
+                </button>
+              )}
+            
               <button type="button" onClick={handleGuardar} disabled={!hayEjercicios}>
                 <i className="pi pi-save" aria-hidden="true"></i> Guardar
               </button>
@@ -461,6 +452,7 @@ function GenerarRutina() {
                   <i className="pi pi-copy" aria-hidden="true"></i> Guardar como copia
                 </button>
               )}
+
               <button
                 type="button"
                 onClick={handleExportar}
@@ -473,6 +465,19 @@ function GenerarRutina() {
                 <i className="pi pi-eraser" aria-hidden="true"></i> Vaciar
               </button>
             </div>
+
+            <RoutineBoard
+              dias={dias}
+              diaActivo={diaActivo}
+              diaSobre={diaSobre}
+              onSelectDay={setDiaActivo}
+              onUpdate={actualizarEjercicio}
+              onDelete={eliminarEjercicio}
+              onMove={moverEjercicio}
+              onRemoveDay={rutina.modo === 'dias' && dias.length > 1 ? eliminarDia : null}
+            />
+
+            
 
             {aviso && (
               <p className="routine-notice" role="status">
@@ -497,9 +502,6 @@ function GenerarRutina() {
           ) : null}
         </DragOverlay>
       </DndContext>
-
-      <RoutineSummary dias={dias} />
-
     </main>
   );
 }

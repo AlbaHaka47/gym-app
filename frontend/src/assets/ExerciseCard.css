@@ -17,6 +17,9 @@
   border: 1px solid var(--rosa);
   border-radius: var(--radio-card);
   transition: transform 0.2s, border-color 0.2s;
+  box-sizing: border-box;
+  width: 200px;
+  height: 200px;
 }
 
 .exercise-card.pink {

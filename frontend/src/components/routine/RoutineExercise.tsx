@@ -110,7 +110,6 @@ function RoutineExercise({
           >
             <i className="pi pi-arrows-alt" aria-hidden="true"></i>
           </button>
-          <span className="routine-exercise-name">{ejercicio.nombre}</span>
         </div>
 
         <div
@@ -143,6 +142,8 @@ function RoutineExercise({
           </button>
         </div>
       </div>
+
+      <span className="routine-exercise-name">{ejercicio.nombre}</span>
 
       <div className="routine-exercise-chips">
         {chips.map((chip) => (
